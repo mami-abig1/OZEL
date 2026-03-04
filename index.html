@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mamiabig1 Bot Sistemi</title>
+    <style>
+        body { 
+            background-color: #000; 
+            color: #fff; 
+            text-align: center; 
+            font-family: 'Arial', sans-serif; 
+            overflow: hidden; 
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #intro-text {
+            font-size: 50px;
+            font-weight: bold;
+            color: gold;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.7);
+        }
+
+        #bot-btn { 
+            width: 250px; 
+            height: 80px; 
+            background: linear-gradient(45deg, #ff0000, #990000); 
+            color: white; 
+            font-size: 28px; 
+            font-weight: bold; 
+            border-radius: 40px; 
+            border: 3px solid #fff; 
+            cursor: pointer;
+            z-index: 100;
+            transition: 0.3s;
+        }
+
+        #bot-btn:active { transform: scale(0.9); }
+
+        .spam-yazi { 
+            position: absolute; 
+            font-size: 22px; 
+            font-weight: bold; 
+            pointer-events: none; 
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="intro-text">mamiabig1 SUNDU</div>
+
+    <button id="bot-btn">BOTA BAS</button>
+
+    <script>
+        let aktif = false;
+        const buton = document.getElementById('bot-btn');
+        const intro = document.getElementById('intro-text');
+
+        buton.onclick = () => {
+            aktif = !aktif;
+            
+            if (aktif) {
+                // Butona basılınca intro yazısını gizle
+                intro.style.display = 'none';
+                buton.innerText = 'DURDUR';
+                buton.style.background = 'linear-gradient(45deg, #00ff00, #008000)';
+            } else {
+                // Durdurunca intro yazısını tekrar göster (isteğe bağlı)
+                intro.style.display = 'block';
+                buton.innerText = 'BOTA BAS';
+                buton.style.background = 'linear-gradient(45deg, #ff0000, #990000)';
+            }
+        };
+
+        // Yazı yağmuru döngüsü
+        setInterval(() => {
+            if (aktif) {
+                // Saniyede 31 tane için her döngüde 3 tane (100ms * 10 = 1000ms -> 3 * 10 = 30-31 tane)
+                for (let i = 0; i < 3; i++) {
+                    let yazi = document.createElement('div');
+                    yazi.className = 'spam-yazi';
+                    yazi.innerText = 'SEN ADAMSIN';
+                    
+                    // Rastgele konum ve renk
+                    yazi.style.left = Math.random() * 90 + "vw";
+                    yazi.style.top = "-50px";
+                    yazi.style.color = `hsl(${Math.random() * 360}, 100%, 60%)`;
+                    
+                    document.body.appendChild(yazi);
+
+                    // Aşağı düşme animasyonu
+                    let konum = -50;
+                    let hiz = Math.random() * 6 + 4;
+                    
+                    let dusus = setInterval(() => {
+                        konum += hiz;
+                        yazi.style.top = konum + "px";
+                        
+                        // Ekrandan çıkınca temizle
+                        if (konum > window.innerHeight) {
+                            clearInterval(dusus);
+                            yazi.remove();
+                        }
+                    }, 20);
+                }
+            }
+        }, 100); 
+    </script>
+</body>
+</html>
+
